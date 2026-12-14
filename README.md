@@ -8,7 +8,9 @@ FIDE-rated Swiss tournaments by the rating you could gain, and shows which field
 title norm. You run it on your own computer: it collects the data for you, and nothing about
 you leaves your machine.
 
-<!-- TODO: screenshot of the results page -->
+![Results for a player rated 1850 with K-factor 20: upcoming tournaments ranked by expected rating gain, with dates, rounds, seed, average opponent rating and the expected change](https://raw.githubusercontent.com/joelynli0110/chess-tournament-finder/main/docs/images/results.png)
+
+*Results for a player rated 1850 (K-factor 20). Each tournament links to its source page.*
 
 **No data is included.** The tool fetches public tournament pages from
 [chess-results.com](https://chess-results.com) and the FIDE rating list when you run it, and
