@@ -1,0 +1,17 @@
+# HTTPS certificates are obtained automatically once DNS points to the server.
+# No "log" directive: Caddy keeps no access log, so visitors' IP addresses are not stored.
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Content-Security-Policy "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'none'; frame-ancestors 'none'; form-action 'self'"
+		-Server
+	}
+	reverse_proxy web:8000
+}
+
+www.{$SITE_DOMAIN} {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}

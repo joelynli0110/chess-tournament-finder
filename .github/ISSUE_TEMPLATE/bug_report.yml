@@ -1,0 +1,51 @@
+name: Bug report
+description: Something does not work, or a number looks wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not paste other players' names, FIDE IDs or full
+        entry lists here; a link to the chess-results.com page is enough.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The commands you ran and the profile you typed in (rating, K-factor, title, federation).
+      placeholder: |
+        uv run python -m chess_tournament_finder.collect --federations GER
+        ...
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Tournament link
+      description: The chess-results.com page involved, if any.
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Where did it happen
+      options:
+        - Local web page
+        - Command line (fide_update, collect, precompute)
+        - AI agent (MCP server or Claude Code plugin)
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and uv version
+      placeholder: Windows 11, uv 0.9.0
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error output
+      render: text

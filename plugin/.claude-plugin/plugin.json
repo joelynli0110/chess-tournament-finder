@@ -1,0 +1,12 @@
+{
+  "name": "chess-tournament-finder",
+  "version": "0.1.0",
+  "description": "Ranks upcoming over-the-board chess tournaments by expected FIDE rating gain for a player's typed-in rating and K-factor. Germany only for now; data is fetched politely from chess-results.com and kept on your machine.",
+  "author": {
+    "name": "Chess Tournament Finder contributors"
+  },
+  "homepage": "https://github.com/joelynli0110/chess-tournament-finder",
+  "repository": "https://github.com/joelynli0110/chess-tournament-finder",
+  "license": "Apache-2.0",
+  "keywords": ["chess", "tournaments", "fide", "rating", "mcp"]
+}

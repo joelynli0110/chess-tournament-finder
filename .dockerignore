@@ -1,0 +1,10 @@
+.git
+.venv
+.claude
+.agents
+.impeccable
+data
+deploy
+docs
+tests
+**/__pycache__

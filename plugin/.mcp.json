@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "chess-tournament-finder": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/joelynli0110/chess-tournament-finder",
+        "ctf-mcp"
+      ],
+      "env": {
+        "CTF_DATA_DIR": "${CLAUDE_PLUGIN_DATA}"
+      }
+    }
+  }
+}

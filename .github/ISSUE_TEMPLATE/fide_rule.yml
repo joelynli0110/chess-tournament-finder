@@ -1,0 +1,40 @@
+name: FIDE rule correction
+description: A rating, K-factor, title or norm rule is implemented differently from the FIDE Handbook.
+labels: [fide-rule]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every FIDE rule in the code cites its Handbook article. Please cite the article you
+        are referring to, so the fix can be checked against the source.
+  - type: input
+    id: article
+    attributes:
+      label: FIDE Handbook article
+      placeholder: B.02 8.3.3
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the Handbook text
+      placeholder: https://handbook.fide.com/...
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Where in the code
+      description: File and function, if you know them.
+      placeholder: src/chess_tournament_finder/rating.py
+  - type: textarea
+    id: difference
+    attributes:
+      label: What the code does and what the rule says
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Worked example
+      description: Inputs, the result the code gives and the result the rule gives.

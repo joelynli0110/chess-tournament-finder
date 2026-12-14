@@ -1,0 +1,65 @@
+<form class="search" method="post" action="/">
+  <label>
+    <span>{{ t("form.rating") }}</span>
+    <input name="rating" type="number" inputmode="numeric" min="{{ rating_range[0] }}" max="{{ rating_range[1] }}" autocomplete="off" required value="{{ rating }}">
+  </label>
+  <label>
+    <span class="hinted">{{ t("form.k") }}<span class="hint" tabindex="0" aria-labelledby="k-help">?</span><span class="tip" id="k-help" role="tooltip">{{ t("form.k_help") }}</span></span>
+    <select name="k" aria-describedby="k-help">
+      {% for value in k_choices %}
+      <option value="{{ value }}" {% if value == k %}selected{% endif %}>{{ {40: t("form.k_40"), 20: t("form.k_20"), 10: t("form.k_10")}[value] }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    <span>{{ t("form.title") }}</span>
+    <select name="title">
+      <option value="">{{ t("form.title_none") }}</option>
+      {% for value in title_choices %}
+      <option value="{{ value }}" {% if value == title %}selected{% endif %}>{{ value }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    <span>{{ t("form.federation") }}</span>
+    <select name="federation">
+      {% for code in federation_choices %}
+      <option value="{{ code }}" {% if code == federation %}selected{% endif %}>{{ t("form.federation_other") if code == "OTH" else country(code, code) }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    <span>{{ t("form.months") }}</span>
+    <select name="months">
+      {% for m in months_choices %}
+      <option value="{{ m }}" {% if m == months %}selected{% endif %}>
+        {{ t("form.months_option_one") if m == 1 else t("form.months_option", months=m) }}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    <span>{{ t("form.norm") }}</span>
+    <select name="norm">
+      <option value="">{{ t("form.norm_none") }}</option>
+      {% for title in norm_choices %}
+      <option value="{{ title }}" {% if title == norm %}selected{% endif %}>{{ t("form.norm_option", title=title) }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <input type="hidden" name="sort" value="{{ sort }}">
+  <input type="hidden" name="lang" value="{{ lang }}">
+  {% if continent_choices %}
+  <label>
+    <span>{{ t("form.continent") }}</span>
+    <select name="continent">
+      <option value="">{{ t("form.continent_all") }}</option>
+      {% for choice in continent_choices %}
+      <option value="{{ choice }}" {% if choice == continent %}selected{% endif %}>{{ {"europe": t("continent.europe"), "americas": t("continent.americas"), "asia": t("continent.asia"), "africa": t("continent.africa")}[choice] }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  {% endif %}
+  <button type="submit">{{ t("form.submit") }}</button>
+</form>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}

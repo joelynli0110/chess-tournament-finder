@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{ t('lang.code') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t("site.name") }}{% endblock %}</title>
+  {% set description = t("meta.description") %}
+  <meta name="description" content="{{ description }}">
+  {% if noindex %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ t('site.name') }}">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "WebSite", "name": t("site.name"), "url": base_url ~ "/", "description": description, "inLanguage": t("lang.code")} | tojson }}</script>
+  {# Preloading the Latin fonts keeps text from jumping when they swap in. #}
+  {% for font in ("barlow-400-latin", "barlow-600-latin", "barlow-semi-condensed-700-latin") %}
+  <link rel="preload" href="{{ url_for('static', path='fonts/' ~ font ~ '.woff2') }}" as="font" type="font/woff2" crossorigin>
+  {% endfor %}
+  <link rel="stylesheet" href="{{ url_for('static', path='site.css') }}?v={{ css_version }}">
+</head>
+<body>
+  {% include "_icons.html" %}
+  <header class="masthead">
+    <a class="brand" href="/?lang={{ lang }}">{{ t("site.name") }}</a>
+    {# A disclosure, not a <select>: switching needs no script. #}
+    <details class="langs">
+      <summary aria-label="{{ t('lang.menu') }}: {{ language_name(lang) }}">{{ language_name(lang) }}</summary>
+      <ul>
+        {%- for code in languages %}
+        <li>{% if code == lang %}<span aria-current="true">{{ language_name(code) }}</span>{% else %}<a href="/?lang={{ code }}" hreflang="{{ code }}" lang="{{ code }}">{{ language_name(code) }}</a>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </details>
+  </header>
+  <main>
+    {% block main %}{% endblock %}
+  </main>
+  <footer>
+    <p>{{ t("footer.data") }}</p>
+    <p>{% if show_imprint %}<a href="/imprint?lang={{ lang }}">{{ t("footer.imprint") }}</a> · {% endif %}<a href="/privacy?lang={{ lang }}">{{ t("footer.privacy") }}</a></p>
+  </footer>
+</body>
+</html>

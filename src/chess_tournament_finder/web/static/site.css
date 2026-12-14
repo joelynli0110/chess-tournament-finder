@@ -1,0 +1,235 @@
+/* Crosstable: one ink, ruled cells, a weighted frame and a grey header row; green marks a norm the visitor asked for.
+   Barlow and Barlow Semi Condensed (SIL Open Font Licence) are served from this site. */
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("fonts/barlow-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("fonts/barlow-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("fonts/barlow-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("fonts/barlow-600-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url("fonts/barlow-semi-condensed-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url("fonts/barlow-semi-condensed-700-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --ink: #1a1a1a;
+  --ink-2: #4a4a4a;
+  --sheet: #ffffff;
+  --head: #ececec;
+  --warn: #8a2c0d;
+  --warn-tint: #fbeee8;
+  --rule: 1px solid var(--ink);
+  --frame: 2px solid var(--ink);
+  --body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --display: "Barlow Semi Condensed", "Barlow", "Segoe UI", system-ui, sans-serif;
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--sheet);
+  line-height: 1.45;
+  accent-color: var(--ink);
+  scrollbar-color: var(--ink) var(--head);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+::selection { background: var(--ink); color: var(--sheet); }
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sprite { display: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ico { width: 1em; height: 1em; vertical-align: -0.125em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.masthead, footer { padding: 1rem 3.5rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem 1.5rem; flex-wrap: wrap; }
+.masthead { border-bottom: var(--frame); }
+/* Language menu: a native disclosure styled as a dropdown. */
+.langs { position: relative; font-weight: 600; }
+.langs summary { list-style: none; cursor: pointer; padding: 0.2rem 1.6rem 0.2rem 0.6rem; border: var(--rule); position: relative; }
+.langs summary::-webkit-details-marker { display: none; }
+.langs summary::after { content: ""; position: absolute; right: 0.6rem; top: 50%; width: 0.4rem; height: 0.4rem; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-70%) rotate(45deg); }
+.langs[open] summary::after { transform: translateY(-20%) rotate(-135deg); }
+.langs ul { position: absolute; right: 0; top: calc(100% - 1px); z-index: 3; margin: 0; padding: 0.25rem 0; list-style: none; min-width: 100%; background: var(--sheet); border: var(--frame); }
+.langs li > * { display: block; padding: 0.3rem 0.75rem; white-space: nowrap; text-decoration: none; }
+.langs a:hover { background: var(--ink); color: var(--sheet); }
+.langs [aria-current] { color: #6b6b6b; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.3rem; text-decoration: none; letter-spacing: -0.01em; }
+footer { border-top: var(--rule); margin-top: 4rem; font-size: 0.9rem; color: var(--ink-2); }
+footer p { margin: 0; }
+
+.layout { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: 3rem; padding: 2rem 3.5rem 0; }
+.panel { align-self: start; position: sticky; top: 1.5rem; }
+.intro, .page { max-width: 42rem; }
+.page { padding: 2rem 3.5rem 0; }
+
+h1, h2 { font-family: var(--display); font-weight: 700; }
+h1 { font-size: 2.25rem; line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 0.35rem; text-wrap: balance; }
+.intro h1 { font-size: 3rem; margin-bottom: 1rem; }
+.page h2 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
+.meta { color: var(--ink-2); margin: 0.25rem 0; }
+.note { color: var(--ink-2); font-size: 0.9rem; margin: 1rem 0 0; }
+address { font-style: normal; }
+
+/* Form */
+.search { display: grid; gap: 1rem; }
+/* K-factor rules: shown only while the "?" is hovered or focused, never over the open select. */
+.search label:has(.tip) { position: relative; }
+.search .hinted { display: flex; align-items: center; gap: 0.4rem; }
+.search .hint {
+  display: inline-grid; place-items: center; width: 1.05rem; height: 1.05rem; border: 1.5px solid currentColor; border-radius: 50%;
+  font-size: 0.7rem; line-height: 1; cursor: help;
+}
+.search .tip {
+  position: absolute; left: 0; right: 0; top: 1.6rem; z-index: 5; max-width: 22rem; padding: 0.6rem 0.75rem;
+  border: var(--frame); background: var(--sheet); box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
+  font-family: var(--body); font-size: 0.8rem; font-weight: 400; line-height: 1.45; text-transform: none; letter-spacing: 0; color: var(--ink);
+  opacity: 0; visibility: hidden; transform: translateY(-2px); transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+.search .hint:hover + .tip, .search .hint:focus-visible + .tip { opacity: 1; visibility: visible; transform: none; }
+.search label { display: grid; gap: 0.3rem; font-family: var(--display); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.search input, .search select {
+  font: inherit; font-family: var(--body); font-size: 1.05rem; font-weight: 600; text-transform: none; letter-spacing: 0;
+  height: 2.75rem; padding: 0 0.75rem; border: var(--frame); border-radius: 0; background: var(--sheet); color: var(--ink); width: 100%;
+}
+.search button {
+  font-family: var(--display); font-size: 1.05rem; font-weight: 700; letter-spacing: 0.02em; height: 2.875rem;
+  border: 0; border-radius: 0; background: var(--ink); color: var(--sheet); cursor: pointer;
+}
+.search button:hover { background: #333; }
+.error { border: 1px solid var(--warn); background: var(--warn-tint); color: var(--warn); padding: 0.6rem 0.75rem; margin: 1rem 0 0; }
+
+/* The crosstable */
+.crosstable { width: 100%; border-collapse: collapse; border: var(--frame); margin: 1rem 0 2rem; }
+.crosstable caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.crosstable th, .crosstable td { border: var(--rule); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+.crosstable thead th { background: var(--head); border-bottom: var(--frame); font-family: var(--display); font-size: 0.95rem; font-weight: 700; white-space: nowrap; }
+.crosstable th .ico { width: 1.15em; height: 1.15em; }
+.crosstable .num { text-align: center; white-space: nowrap; }
+.crosstable td .ico { display: none; }
+.crosstable .rank { font-family: var(--display); font-weight: 700; }
+.crosstable .dates { white-space: nowrap; }
+.crosstable h2 { font-size: 1.15rem; line-height: 1.25; margin: 0; }
+.crosstable h2 a { text-decoration-color: #9a9a9a; }
+.crosstable h2 a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
+.crosstable h2 .ico { display: inline; width: 0.8em; height: 0.8em; vertical-align: 0; color: var(--ink-2); }
+.crosstable p { margin: 0.25rem 0 0; }
+.place { color: var(--ink-2); font-size: 0.95rem; }
+.place .tag { margin-left: 0.3rem; }
+.crosstable td .place > .ico { display: inline; margin-right: 0.15rem; }
+.flag { width: 1.25em; height: auto; aspect-ratio: 4 / 3; vertical-align: -0.1em; margin-right: 0.3rem; outline: 1px solid rgb(0 0 0 / 0.15); outline-offset: -1px; }
+.country { font-family: var(--display); font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: 0.03em; margin-right: 0.15rem; }
+.crosstable .outlook { font-family: var(--display); font-weight: 700; }
+.crosstable .outlook { position: relative; }
+.crosstable .outlook .tag { font-family: var(--body); margin-left: 0.3rem; }
+/* The calculation opens on click (no script): a native disclosure whose body overlays the rows below. */
+.calc summary { list-style: none; cursor: pointer; }
+.calc summary::-webkit-details-marker { display: none; }
+.calc .value { text-decoration: underline dotted #9a9a9a; text-underline-offset: 0.2em; }
+.calc summary:hover .value, .calc[open] .value { text-decoration-color: var(--ink); }
+.calc-body {
+  position: absolute; right: -1px; top: 100%; z-index: 2; width: 26rem; padding: 0.75rem 0.9rem;
+  background: var(--sheet); border: var(--frame); text-align: left; white-space: normal;
+  font-family: var(--body); font-weight: 400; font-size: 0.9rem; color: var(--ink);
+}
+.calc-body p { margin: 0; }
+.calc-body p + p, .calc-body ol + p, .calc-body p + ol { margin-top: 0.5rem; }
+.calc-body .calc-title { font-weight: 600; }
+.calc-body ol { margin: 0; padding-left: 1.2rem; }
+.calc-body li + li { margin-top: 0.3rem; }
+.calc-body .calc-caveat { font-size: 0.82rem; color: #555; }
+.footnote { margin: -1rem 0 2rem; }
+.when { display: none; }
+.tag { display: inline-flex; align-items: center; gap: 0.25rem; border: var(--rule); padding: 0 0.4rem; font-weight: 600; font-size: 0.85rem; white-space: nowrap; }
+.crosstable .tag .ico { display: inline; }
+.tag.warn { border-color: var(--warn); color: var(--warn); background: var(--warn-tint); }
+.empty { border: var(--frame); padding: 1rem; }
+
+/* Results bar: the count and key on the left, the sort order on the right. */
+.results-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 0.75rem 1.5rem; flex-wrap: wrap; margin-top: 1rem; }
+.results-bar .note { margin: 0; }
+.bar-side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; }
+.bar-side .updated { margin: 0; font-size: 0.85rem; }
+.sorter { display: flex; align-items: center; margin: 0; }
+.sorter span { font-family: var(--display); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 0.6rem; }
+.sorter button {
+  font-family: var(--display); font-weight: 700; font-size: 0.95rem; height: 2.25rem; padding: 0 0.8rem;
+  border: var(--frame); border-radius: 0; background: var(--sheet); color: var(--ink); cursor: pointer;
+}
+.sorter button + button { border-left: 0; }
+.sorter button[aria-pressed="true"] { background: var(--ink); color: var(--sheet); cursor: default; }
+.sorter button[aria-pressed="false"]:hover { background: var(--head); }
+
+/* Pagination: two small forms so the profile stays in the request body, never the URL. */
+.pager { display: flex; align-items: center; gap: 1rem; margin: -1rem 0 2rem; }
+.pager form { margin: 0; }
+.pager p { margin: 0; color: var(--ink-2); }
+.pager button {
+  font-family: var(--display); font-weight: 700; font-size: 1rem; height: 2.5rem; padding: 0 1rem;
+  border: var(--frame); border-radius: 0; background: var(--sheet); color: var(--ink); cursor: pointer;
+}
+.pager button:hover:not(:disabled) { background: var(--ink); color: var(--sheet); }
+.pager button:disabled { border-color: var(--head); color: #9a9a9a; cursor: default; }
+
+/* Sections hidden by a rating limit: a quiet note under the form. */
+.aside-note { margin-top: 1.5rem; font-size: 0.9rem; }
+.aside-note summary { font-size: 0.95rem; color: var(--warn); }
+.aside-note ul { padding-left: 1.1rem; }
+
+.fold { border-top: var(--rule); padding: 0.75rem 0; }
+.fold:last-child { border-bottom: var(--rule); }
+.fold summary { cursor: pointer; font-family: var(--display); font-weight: 700; }
+.fold p, .fold ul { color: var(--ink-2); max-width: 70ch; }
+
+@media screen and (max-width: 60rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.25rem 1.25rem 0; }
+  .panel { position: static; border-bottom: var(--frame); padding-bottom: 1.5rem; }
+  .search { grid-template-columns: 1fr 1fr; }
+  .search button { grid-column: 1 / -1; }
+  .masthead, footer, .page { padding-left: 1.25rem; padding-right: 1.25rem; }
+  h1 { font-size: 1.85rem; }
+  .intro h1 { font-size: 2.25rem; }
+
+  /* Each tournament becomes a framed block: rank and name on top, facts with icons below. */
+  .crosstable, .crosstable tbody { display: block; border: 0; }
+  .crosstable thead { display: none; }
+  .crosstable tr { display: flex; flex-wrap: wrap; border: var(--frame); margin-bottom: 0.75rem; }
+  .crosstable td, .crosstable td.num, .crosstable td.dates { border: 0; padding: 0.5rem; white-space: normal; text-align: left; }
+  .crosstable td .ico { display: inline; color: var(--ink-2); margin-right: 0.15rem; }
+  .crosstable td.rank { order: 1; flex: 0 0 2rem; border-right: var(--rule); text-align: center; }
+  .crosstable td.name { order: 2; flex: 0 0 calc(100% - 2rem); min-width: 0; }
+  /* Dates join the place line; rounds, seed and opponents share one fixed line below. */
+  .crosstable td.dates { display: none; }
+  .when { display: inline; white-space: nowrap; }
+  .crosstable td.dates ~ td.num { order: 4; flex: 1 1 0; min-width: 0; border-top: var(--rule); border-left: var(--rule); white-space: nowrap; }
+  .crosstable td.dates + td { border-left: 0; }
+  .calc-body { width: min(26rem, 88vw); }
+}
+@media screen and (max-width: 30rem) {
+  .crosstable td, .crosstable td.num, .crosstable td.dates { padding: 0.45rem 0.4rem; font-size: 0.95rem; }
+}
+
+@media print {
+  .panel, footer, .fold { display: none; }
+  .layout { display: block; padding: 0; }
+  .crosstable th { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  a { text-decoration: none; }
+}
+
+/* Calm page changes, without script. Moving between pages cross-fades where the browser
+   supports view transitions; elsewhere the content fades in on load. Popovers ease open.
+   All of it is off for visitors who ask for reduced motion. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; animation-timing-function: ease-out; }
+@keyframes settle { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+main { animation: settle 220ms ease-out both; }
+.calc[open] .calc-body, .langs[open] ul, .fold[open] > :not(summary) { animation: appear 140ms ease-out both; }
+.langs summary::after { transition: transform 140ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  main, .calc[open] .calc-body, .langs[open] ul, .fold[open] > :not(summary) { animation: none; }
+  .langs summary::after { transition: none; }
+}
+
+/* First run: the setup commands, each on its own line so it can be copied whole. */
+.setup { min-width: 0; padding-left: 1.25rem; display: grid; gap: 0.9rem; }
+.setup code {
+  display: block; margin-top: 0.35rem; padding: 0.5rem 0.7rem; border: var(--frame); background: var(--sheet);
+  font-family: monospace; font-size: 0.85rem; overflow-wrap: anywhere; user-select: all;
+}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="layout">
+  <aside class="panel">
+    {% include "_form.html" %}
+  </aside>
+  <section class="intro">
+    <h1>{{ t("site.tagline") }}</h1>
+    {% if countries %}
+    <p>{{ t("intro.how", countries=countries) }}</p>
+    {% else %}
+    <p>{{ t("intro.no_data") }}</p>
+    <ol class="setup">
+      <li>{{ t("intro.step_ratings") }}<code>uv run python -m chess_tournament_finder.fide_update</code></li>
+      <li>{{ t("intro.step_collect") }}<code>uv run python -m chess_tournament_finder.collect --federations GER</code></li>
+      <li>{{ t("intro.step_precompute") }}<code>uv run python -m chess_tournament_finder.precompute</code></li>
+    </ol>
+    <p>{{ t("intro.no_data_after") }}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t("results.title") }} · {{ t("site.name") }}{% endblock %}
+{% block main %}
+<div class="layout">
+  <aside class="panel">
+    {% include "_form.html" %}
+    {% if hidden %}
+    <details class="fold aside-note">
+      <summary>{{ icon("warn") }} {{ t("results.hidden", count=hidden|length) }}</summary>
+      <ul>
+        {% for row in hidden %}
+        <li>{{ row.name }} ({{ date_range(row.start, row.start) }}):
+          {% if row.minimum %}{{ t("results.hidden_min", minimum=row.minimum) }}{% endif %}
+          {% if row.maximum %}{{ t("results.hidden_max", maximum=row.maximum) }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+      <p class="note">{{ t("results.hidden_note") }}</p>
+    </details>
+    {% endif %}
+  </aside>
+
+  <section class="results">
+    <h1>{{ t("results.title") }}</h1>
+    <p class="meta">{{ t("results.player_titled", titles=title, rating=player.rating) if title else t("results.player", rating=player.rating) }}</p>
+    {% if rows %}
+    <div class="results-bar">
+    <p class="note">
+      {{ t("results.count", first=first + 1, last=first + rows|length, count=total, until=date_range(until, until)) }}{% if norm %} · {{ t("results.norm_only", title=norm) }}{% endif %}
+    </p>
+    <div class="bar-side">
+    {% if updated %}<p class="note updated">{{ t("results.updated", date=date_range(updated, updated)) }}</p>{% endif %}
+    {# Sorting re-posts the search; one button per order, so no script is needed. #}
+    <form class="sorter" method="post" action="/">
+      {% include "_profile_fields.html" %}
+      <input type="hidden" name="months" value="{{ months }}">
+      <input type="hidden" name="norm" value="{{ norm }}">
+      <input type="hidden" name="continent" value="{{ continent }}">
+      <input type="hidden" name="lang" value="{{ lang }}">
+      <span>{{ t("form.sort") }}</span>
+      <button type="submit" name="sort" value="outlook" {% if sort == "outlook" %}aria-pressed="true"{% else %}aria-pressed="false"{% endif %}>{{ t("form.sort_outlook") }}</button>
+      <button type="submit" name="sort" value="date" {% if sort == "date" %}aria-pressed="true"{% else %}aria-pressed="false"{% endif %}>{{ t("form.sort_date") }}</button>
+    </form>
+    </div>
+    </div>
+    <table class="crosstable">
+      <caption>{{ t("results.caption") }}</caption>
+      <thead>
+        <tr>
+          <th scope="col" class="num"><span class="sr">{{ t("results.col_rank") }}</span></th>
+          <th scope="col">{{ t("results.col_tournament") }}</th>
+          <th scope="col">{{ icon("calendar", t("results.col_dates_title")) }}</th>
+          <th scope="col" class="num">{{ icon("rounds", t("results.col_rounds_title")) }}</th>
+          <th scope="col" class="num">{{ icon("seed", t("results.col_seed_title")) }}</th>
+          <th scope="col" class="num">{{ icon("opponents", t("results.col_opponents_title")) }}</th>
+          <th scope="col" class="num">{{ icon("gain", t("results.col_outlook_title")) }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td class="num rank">{{ first + loop.index }}</td>
+          <td class="name">
+            <h2><a href="{{ row.source }}" rel="noopener">{{ row.name }} {{ icon("external", t("results.entry_list_title")) }}</a></h2>
+            <p class="place">{{ icon("pin", t("results.location")) }} {% if row.flag %}<img class="flag" src="/static/flags/{{ row.flag }}.svg" width="20" height="15" alt="{{ country(row.country, row.country_name) }}" title="{{ country(row.country, row.country_name) }}">{% else %}<abbr class="country" title="{{ country(row.country, row.country_name) }}">{{ row.country }}</abbr>{% endif %} {{ row.location }}<span class="when"> · {{ date_range(row.start, row.end) }}</span>
+              {%- if row.national_limit %} <span class="tag warn">{{ icon("warn") }} {{ t("results.national_limit", limit=(row.national_limit.minimum or "") ~ "–" ~ (row.national_limit.maximum or "")) }}</span>{% endif %}
+            </p>
+          </td>
+          <td class="dates">{{ date_range(row.start, row.end) }}</td>
+          <td class="num">{{ icon("rounds", t("results.col_rounds_title")) }} {{ row.rounds }}</td>
+          <td class="num">{{ icon("seed", t("results.col_seed_title")) }} {{ t("results.seed_value", seed=row.seed, size=row.field_size) }}</td>
+          <td class="num">{{ icon("opponents", t("results.col_opponents_title")) }} {{ row.average_opponent or "–" }}</td>
+          <td class="num outlook">
+            <details class="calc">
+              <summary title="{{ t('results.calc_open') }}">{{ icon("gain", t("results.col_outlook_title")) }} <span class="value">{{ signed(row.expected_change) }}</span></summary>
+              <div class="calc-body">
+                {% set perf = player.rating + boost %}
+                <p class="calc-title">{{ t("results.calc_title") }}</p>
+                <ol>
+                  <li>{{ t("results.calc_step_scenario", performance=perf, boost=boost, rating=player.rating) }}</li>
+                  <li>{{ t("results.calc_step_field", simulations=simulations, size=row.field_size, rounds=row.rounds, average=row.average_opponent or "–") }}</li>
+                  <li>{{ t("results.calc_step_game", rating=player.rating, performance=perf) }}</li>
+                  <li>{{ t("results.calc_step_k", performance=perf, rating=player.rating, k=row.k) }}</li>
+                  <li>{{ t("results.calc_step_total", rounds=row.rounds, change=signed(row.expected_change)) }}</li>
+                </ol>
+                <p class="calc-caveat">{{ t("results.calc_caveat") }}</p>
+                {% if row.norm_score is not none %}<p>{{ t("results.calc_norm", title=norm, score=points(row.norm_score), rounds=row.rounds, average=row.norm_average) }}</p>{% endif %}
+              </div>
+            </details>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% if pages > 1 %}
+    <nav class="pager" aria-label="{{ t('results.pagination') }}">
+      {% for target, label in [(page - 1, t("results.page_prev")), (page + 1, t("results.page_next"))] %}
+      <form method="post" action="/">
+        {% include "_profile_fields.html" %}
+        <input type="hidden" name="months" value="{{ months }}">
+        <input type="hidden" name="norm" value="{{ norm }}">
+        <input type="hidden" name="sort" value="{{ sort }}">
+        <input type="hidden" name="continent" value="{{ continent }}">
+        <input type="hidden" name="lang" value="{{ lang }}">
+        <input type="hidden" name="page" value="{{ target }}">
+        <button type="submit" {% if target < 1 or target > pages %}disabled{% endif %}>{{ label }}</button>
+      </form>
+      {% if loop.first %}<p>{{ t("results.page_of", page=page, pages=pages) }}</p>{% endif %}
+      {% endfor %}
+    </nav>
+    {% endif %}
+    {% if norm %}<p class="note footnote">{{ t("results.norm_unchecked") }}</p>{% endif %}
+    {% else %}
+    <p class="empty">{{ t("results.none_norm", title=norm) if norm else t("results.none") }}</p>
+    {% endif %}
+
+    <details class="fold">
+      <summary>{{ t("results.method") }}</summary>
+      <p>{{ t("intro.scenario") }}</p>
+      <p>{{ t("results.method_text") }}</p>
+    </details>
+  </section>
+</div>
+{% endblock %}

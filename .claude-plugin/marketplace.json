@@ -1,0 +1,17 @@
+{
+  "name": "chess-tournament-finder",
+  "owner": {
+    "name": "Chess Tournament Finder contributors",
+    "url": "https://github.com/joelynli0110/chess-tournament-finder"
+  },
+  "metadata": {
+    "description": "Chess Tournament Finder: rank upcoming over-the-board chess tournaments by expected rating gain."
+  },
+  "plugins": [
+    {
+      "name": "chess-tournament-finder",
+      "source": "./plugin",
+      "description": "Find upcoming chess tournaments where you could gain FIDE rating."
+    }
+  ]
+}

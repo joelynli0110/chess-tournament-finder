@@ -1,0 +1,39 @@
+name: New data source or country
+description: Suggest a country or a tournament site the tool should read.
+labels: [data-source]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Each user runs their own copy, so every source must be read politely: public pages
+        only, no login, at most one request every few seconds, and nothing republished.
+  - type: input
+    id: region
+    attributes:
+      label: Country or region
+      placeholder: Netherlands (NED)
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Where its tournaments are published
+      description: A link to the site or a sample tournament page with an entry list.
+    validations:
+      required: true
+  - type: textarea
+    id: terms
+    attributes:
+      label: Terms of use and robots.txt
+      description: Anything you know about whether automated reading is allowed.
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: Roughly how many FIDE-rated tournaments a year, and who would use it.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to write the connector myself.

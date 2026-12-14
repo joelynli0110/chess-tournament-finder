@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.joelynli0110/chess-tournament-finder",
+  "title": "Chess Tournament Finder",
+  "description": "Rank upcoming over-the-board chess tournaments by the FIDE rating a player could gain.",
+  "repository": {
+    "url": "https://github.com/joelynli0110/chess-tournament-finder",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "chess-tournament-finder",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CTF_DATA_DIR",
+          "description": "Folder for the page cache and FIDE data. Defaults to a per-user cache folder.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

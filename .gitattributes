@@ -1,0 +1,9 @@
+# Store text files with LF line endings in the repository and in every checkout,
+# so diffs look the same on Windows, macOS and Linux.
+* text=auto eol=lf
+
+# Binary assets
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.ico binary

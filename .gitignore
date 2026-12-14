@@ -1,0 +1,24 @@
+# Data files: cached HTML, FIDE rating lists and other downloads
+data/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Locally installed Claude Code tooling (UI design skills and agents)
+.claude/skills/
+.claude/agents/
+.claude/settings.local.json
+.claude/launch.json
+.agents/
+.impeccable/

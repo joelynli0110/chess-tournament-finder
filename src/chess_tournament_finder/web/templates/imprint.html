@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ t("imprint.heading") }} · {{ t("site.name") }}{% endblock %}
+{% block main %}
+<section class="page">
+  <h1>{{ t("imprint.heading") }}</h1>
+  {% if operator %}
+  <p class="meta">{{ t("imprint.basis") }}</p>
+  <h2>{{ t("imprint.operator") }}</h2>
+  <address>
+    {{ operator.name }}<br>
+    {{ operator.street }}<br>
+    {{ operator.postcode_city }}<br>
+    {{ operator.country }}
+  </address>
+  <h2>{{ t("imprint.contact") }}</h2>
+  <p>
+    {{ t("imprint.email") }}: <a href="mailto:{{ operator.email }}">{{ operator.email }}</a>
+    {% if operator.phone %}<br>
+    {{ t("imprint.phone") }}: {{ operator.phone }}{% endif %}
+  </p>
+  {% else %}
+  <p class="note">{{ t("page.placeholder") }}</p>
+  {% endif %}
+  <h2>{{ t("imprint.sources") }}</h2>
+  <p>{{ t("imprint.sources_text") }}</p>
+  <p>{{ t("imprint.dispute") }}</p>
+</section>
+{% endblock %}

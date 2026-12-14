@@ -1,0 +1,24 @@
+Chess Tournament Finder
+Copyright 2026 Chess Tournament Finder contributors
+
+This product is licensed under the Apache License 2.0 (see LICENSE).
+
+It bundles the following third-party assets, each under its own license:
+
+- flag-icons (MIT License)
+  https://github.com/lipis/flag-icons
+  Files: src/chess_tournament_finder/web/static/flags/
+  License: src/chess_tournament_finder/web/static/LICENSE-flag-icons.txt
+
+- Lucide icons (ISC License)
+  https://lucide.dev
+  Files: icon paths in src/chess_tournament_finder/web/templates/_icons.html
+  License: src/chess_tournament_finder/web/static/LICENSE-lucide.txt
+
+- Barlow and Barlow Semi Condensed fonts (SIL Open Font License 1.1)
+  https://github.com/jpt/barlow
+  Files: src/chess_tournament_finder/web/static/fonts/
+  License: src/chess_tournament_finder/web/static/fonts/OFL.txt
+
+No tournament data, rating lists or player data are included. The tool fetches public pages
+from chess-results.com and the FIDE rating list when the user runs it.

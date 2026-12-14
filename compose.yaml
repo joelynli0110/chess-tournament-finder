@@ -1,0 +1,31 @@
+# docker compose up -d   (on the server, in /srv/chess-tournament-finder)
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      CTF_SITE_URL: https://${SITE_DOMAIN:?set SITE_DOMAIN in .env}
+    volumes:
+      - ./data:/app/data
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?set SITE_DOMAIN in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+
+volumes:
+  caddy_data:
+  caddy_config:
